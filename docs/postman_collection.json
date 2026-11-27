@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "N703 — Clima e cidades",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(200);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clima de Fortaleza",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/clima/Fortaleza"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(200);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clima por nome parcial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/clima/Fort"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(200);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cidade não encontrada",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/clima/CidadeInexistente"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(404);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nome inválido",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/clima/X"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(400);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Municípios do Ceará",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/cidades/CE?limite=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(200);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "UF não encontrada",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/cidades/XX"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(404);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "UF inválida",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/cidades/ceara"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.response.to.have.status(400);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
